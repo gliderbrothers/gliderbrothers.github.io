@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glider Brothers</title>
+<meta name="description" content="A free soaring game for Windows. Launch by winch or tow, find the rising air under the clouds and stay up as long as you can.">
+<meta name="theme-color" content="#12202b">
+<meta property="og:title" content="Glider Brothers">
+<meta property="og:description" content="A free soaring game for Windows. Find the rising air, stay up, and try to land in one piece.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gliderbrothers.github.io/">
+<meta property="og:image" content="https://gliderbrothers.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="hero" id="top">
+  <video id="sky" poster="img/hero.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+    <source src="img/hero.mp4" type="video/mp4">
+  </video>
+  <nav aria-label="Main">
+    <a class="mark" href="#top"><img src="img/icon.png" alt="" width="40" height="40">Glider Brothers</a>
+    <div class="links">
+      <a href="#day">The valley</a>
+      <a href="#aircraft">Aircraft</a>
+      <a href="#crash">Crashes</a>
+      <a href="#keys">Controls</a>
+      <a href="#help">Help</a>
+    </div>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+  <div class="intro">
+    <h1>Glider Brothers</h1>
+    <p>A soaring game. Get launched into a mountain valley, find the rising air under the clouds, and stay up for as long as you can.</p>
+    <div class="cta">
+      <a class="btn get" href="#download">Download for Windows</a>
+      <span>Free, <b class="size">266 MB</b>, nothing to install</span>
+    </div>
+  </div>
+  <button id="still" type="button" aria-pressed="false">Pause video</button>
+</header>
+
+<main id="main">
+
+<section id="day" class="day" aria-labelledby="day-h">
+  <div class="view" id="view">
+    <img src="img/day/s2-17.jpg" alt="The two-seat Heron flying over Lake Orrin in autumn at 17:18" id="pic-a" class="on">
+    <img alt="" id="pic-b" aria-hidden="true">
+  </div>
+  <div class="board">
+    <div>
+      <h2 id="day-h">Choose the day you fly</h2>
+      <p>These are real views from the game. Pick a season and drag the clock: the light, the snow, the leaves and the clouds all change with it.</p>
+    </div>
+    <form onsubmit="return false">
+      <fieldset class="seasons">
+        <legend>Season</legend>
+        <label><input type="radio" name="season" value="0"><span>Spring</span></label>
+        <label><input type="radio" name="season" value="1"><span>Summer</span></label>
+        <label><input type="radio" name="season" value="2" checked><span>Autumn</span></label>
+        <label><input type="radio" name="season" value="3"><span>Winter</span></label>
+      </fieldset>
+      <div class="clock">
+        <label for="hour">Time</label>
+        <output id="time" for="hour">17:18</output>
+        <input id="hour" type="range" min="0" max="13" step="1" value="8" aria-valuetext="17:18">
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="aircraft" class="planes" aria-label="Aircraft">
+  <article class="eagle">
+    <img src="img/eagle.jpg" alt="The Eagle, a white glider with a yellow tail, flying past steep rock faces" loading="lazy">
+    <div>
+      <h2>Eagle</h2>
+      <p>A fast, slippery single-seater. She glides about 40 metres forward for every metre she sinks, and she can carry water in the wings on a strong day.</p>
+      <dl><div><dt>Wingspan</dt><dd>18.5 m</dd></div><div><dt>Seats</dt><dd>1</dd></div><div><dt>Engine</dt><dd>None</dd></div></dl>
+    </div>
+  </article>
+  <article class="heron">
+    <img src="img/heron.jpg" alt="The Heron, a white two-seat glider with a red tail, above autumn woods" loading="lazy">
+    <div>
+      <h2>Heron</h2>
+      <p>A calm two-seater with an engine in her back. Take off under your own power, fold the propeller away and soar.</p>
+      <dl><div><dt>Wingspan</dt><dd>20 m</dd></div><div><dt>Seats</dt><dd>2</dd></div><div><dt>Engine</dt><dd>Folds away</dd></div></dl>
+    </div>
+  </article>
+  <article class="caravan">
+    <img src="img/caravan.jpg" alt="The Caravan, a blue and white cargo plane, over a snowy pass" loading="lazy">
+    <div>
+      <h2>Caravan</h2>
+      <p>Heavy, fast and steady. Fly her like a small bush plane: haul freight, drop crates by parachute and tow gliders into the sky.</p>
+      <dl><div><dt>Wingspan</dt><dd>15.9 m</dd></div><div><dt>Cabin</dt><dd>Cargo</dd></div><div><dt>Engine</dt><dd>Turboprop</dd></div></dl>
+    </div>
+  </article>
+</section>
+
+<section class="modes" aria-labelledby="modes-h">
+  <figure><img src="img/tow.jpg" alt="The Eagle climbing behind a tow plane along a green hillside" loading="lazy"></figure>
+  <div>
+    <h2 id="modes-h">What there is to do</h2>
+    <ul>
+      <li><b>8</b><div><h3>Lessons in the story year</h3><p>From a first winch launch on a gentle morning to riding the mountain wave above 3,200 m.</p></div></li>
+      <li><b>10</b><div><h3>Caravan jobs</h3><p>Parcels, parachute drops and glider tows, each worth up to three stars.</p></div></li>
+      <li><b>4</b><div><h3>Cross-country tasks</h3><p>Race round the turnpoints, then race a ghost of your own best flight.</p></div></li>
+      <li><b>4</b><div><h3>Challenges</h3><p>Highest climb, longest glide, closest landing, and a landing at night.</p></div></li>
+      <li><b>0</b><div><h3>Rules in calm flight</h3><p>No tasks and a minimal cockpit. Just you and the air.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="crash" class="crash" aria-labelledby="crash-h">
+  <div class="film">
+    <video id="wreck" poster="img/crash.jpg" muted loop playsinline preload="none" controls aria-label="A glider digs a wingtip into the grass at Verrin Field and breaks into pieces">
+      <source src="img/crash.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="say">
+    <h2 id="crash-h">Get the landing wrong and she breaks</h2>
+    <p>Dig in a wingtip and the wing snaps off. Hit a tree, a house or the ground nose first and the tail, canopy, wheels and propeller all go their own way, tumbling until they come to rest.</p>
+    <p>Then watch it again in the replay. She is whole for the next flight.</p>
+  </div>
+</section>
+
+<section class="shots" aria-labelledby="shots-h">
+  <div class="head">
+    <h2 id="shots-h">From the game</h2>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous picture">←</button><button type="button" id="next" aria-label="Next picture">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Pictures from the game">
+    <figure><img src="img/cockpit.jpg" alt="View from the cockpit towards a mountain under lines of cloud" loading="lazy"><figcaption>Lines of cloud mark lines of lift</figcaption></figure>
+    <figure><img src="img/aurora.jpg" alt="Northern lights over the lake on a winter night" loading="lazy"><figcaption>Northern lights on a winter night</figcaption></figure>
+    <figure><img src="img/night.jpg" alt="The Caravan on approach to a lit runway at night" loading="lazy"><figcaption>Night approach to Marren Aerodrome</figcaption></figure>
+    <figure><img src="img/winch.jpg" alt="The Eagle waiting on the grass for a winch launch" loading="lazy"><figcaption>Waiting for the winch at Verrin Field</figcaption></figure>
+    <figure><img src="img/mountain.jpg" alt="Mist blowing off Mount Verrin" loading="lazy"><figcaption>Mount Verrin before the storm</figcaption></figure>
+    <figure><img src="img/brief.jpg" alt="The free flight screen with aircraft, airfield, season and weather" loading="lazy"><figcaption>Setting up a free flight</figcaption></figure>
+  </div>
+</section>
+
+<section id="keys" class="keys" aria-labelledby="keys-h">
+  <div>
+    <h2 id="keys-h">Controls</h2>
+    <p>Marta teaches you everything on your first flight. Relaxed mode keeps the wings level for you, Standard leaves it all in your hands.</p>
+    <p>Gamepads work too, and every key can be changed. Press <kbd>Tab</kbd> while you fly to see them all.</p>
+  </div>
+  <dl id="keylist">
+    <div><dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Nose down, nose up</dd></div>
+    <div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Bank left, bank right</dd></div>
+    <div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Rudder</dd></div>
+    <div><dt><kbd>L</kbd></dt><dd>Start the winch or the tow</dd></div>
+    <div><dt><kbd>Space</kbd></dt><dd>Let go of the rope</dd></div>
+    <div><dt><kbd>Shift</kbd></dt><dd>Airbrakes</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Wheel up or down</dd></div>
+    <div><dt><kbd>X</kbd></dt><dd>Wheel brake</dd></div>
+    <div><dt><kbd>O</kbd></dt><dd>See where the air rises</dd></div>
+    <div><dt><kbd>M</kbd></dt><dd>Map</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Next camera</dd></div>
+    <div><dt><kbd>F5</kbd></dt><dd>Watch the replay</dd></div>
+  </dl>
+</section>
+
+<section id="download" class="download" aria-labelledby="dl-h">
+  <div class="main">
+    <h2 id="dl-h">Download Glider Brothers</h2>
+    <p>Version 1.0 for Windows 10 and 11, 64-bit. It's free.</p>
+    <a class="btn get big" id="get" href="#download">Download the zip<span class="size">266 MB</span></a>
+    <p id="note" class="note" role="status" hidden></p>
+  </div>
+  <ol>
+    <li><b>Unzip it</b>Right-click the download and choose Extract All.</li>
+    <li><b>Open GliderBrothers.exe</b>There is nothing to install.</li>
+    <li><b>If Windows stops you</b>Choose More info, then Run anyway. Windows does this with small games that don't have a paid certificate.</li>
+  </ol>
+</section>
+
+<section id="help" class="help" aria-labelledby="help-h">
+  <h2 id="help-h">Help</h2>
+  <div>
+    <details open><summary>Will it run on my PC?</summary><p>You need 64-bit Windows 10 or 11 and a graphics chip that supports DirectX 12. The pictures on this page use the Ultra setting. On a laptop with built-in graphics, set Quality to Low in Settings.</p></details>
+    <details><summary>The first start is slow. Is that normal?</summary><p>Yes. The game gets the valley ready the first time you open it, and starts faster after that.</p></details>
+    <details><summary>How do I fly with friends?</summary><p>Choose Multiplayer. One player hosts and the others type in the address shown on the host's screen, up to 8 players in all. Over the internet, the host has to forward UDP port 24680 on their router.</p></details>
+    <details><summary>Where are my flights saved?</summary><p>On your own PC, in <code>%APPDATA%\Godot\app_userdata\Glider Brothers</code>. Photos you take go to a Glider Brothers folder in your Pictures.</p></details>
+    <details><summary>How do I remove it?</summary><p>Delete the folder you unzipped. To clear your saved flights as well, delete the folder named above.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="mark" href="#top"><img src="img/icon.png" alt="" width="40" height="40">Glider Brothers</a>
+  <p>Made with <a href="https://godotengine.org">Godot Engine</a>. Licence notices for the engine and the Inter typeface come with the download.</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
