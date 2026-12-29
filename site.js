@@ -1,29 +1,5 @@
-// Where the game file is. Leave empty on GitHub Pages: the link is worked out from the address.
-// To use another host, put the full link here, for example "https://example.com/GliderBrothers.zip".
-const DOWNLOAD = "";
-const FILE = "GliderBrothers.zip";
-
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-
-// ---- download link
-function downloadLink() {
-  if (DOWNLOAD) return DOWNLOAD;
-  const host = location.hostname;
-  if (!host.endsWith(".github.io")) return "";
-  const user = host.split(".")[0];
-  const repo = location.pathname.split("/").filter((p) => p && !p.includes("."))[0] || host;
-  return `https://github.com/${user}/${repo}/releases/latest/download/${FILE}`;
-}
-{
-  const link = downloadLink();
-  if (link) $("get").href = link;
-  else $("get").addEventListener("click", (e) => {
-    e.preventDefault();
-    $("note").textContent = "This is a preview of the site. The download starts working once the site and the game are online.";
-    $("note").hidden = false;
-  });
-}
 
 // ---- film behind the title
 {
